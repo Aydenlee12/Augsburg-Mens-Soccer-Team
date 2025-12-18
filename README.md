@@ -17,8 +17,8 @@ This is a full-stack web application for viewing and managing the Augsburg Men's
 
 ### Configuration
 - **package.json** - Node.js dependencies (express, mysql2)
-- **Port Number**: 5175
-- **Database Name**: lee_soccer (starts with last name "Lee")
+- **Port Number**: ******
+- **Database Name**: *****
 
 ## Database Structure
 
