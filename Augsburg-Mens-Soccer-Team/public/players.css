@@ -1,0 +1,277 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #5b0b16 0%, #7a1220 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 18px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.header-actions {
+    margin-left: auto;
+}
+
+.add-player-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ffffff2a;
+    background: #c9a227;
+    color: #1b1b1b;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.add-player-btn:hover {
+    filter: brightness(1);
+}
+
+.logo-link img {
+    width: 70px;
+    height: auto;
+}
+
+.header-text h1 {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.header-text p {
+    margin-top: 6px;
+    opacity: 0.9;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 18px;
+}
+
+/* Left roster panel */
+.roster {
+    background: #ffffff14;
+    border: 1px solid #ffffff2a;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.roster h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.roster-list {
+    height: 70vh;
+    overflow-y: auto;
+}
+
+.player-item {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ffffff2a;
+    background: #ffffff10;
+    color: #ffffff;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.player-item:hover {
+    background: #ffffff18;
+}
+
+.player-item.selected {
+    border: 2px solid #c9a227;
+    background: #ffffff1a;
+}
+
+/* Right details */
+.details {
+    display: grid;
+    gap: 18px;
+}
+
+.card {
+    background: #ffffff14;
+    border: 1px solid #ffffff2a;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 10px 14px;
+}
+
+.label {
+    opacity: 0.85;
+}
+
+.value {
+    font-weight: 700;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #ffffff2a;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.stat {
+    background: #ffffff10;
+    border: 1px solid #ffffff2a;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.stat-label {
+    opacity: 0.85;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    background: #00000080;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-card {
+    width: 520px;
+    max-width: 100%;
+    background: #1b1b1be6;
+    border: 1px solid #ffffff2a;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.modal-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #ffffff2a;
+    background: #ffffff10;
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-error {
+    display: none;
+    margin: 10px 0 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ffffff2a;
+    background: #ffffff10;
+}
+
+.modal-error.show {
+    display: block;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 10px 14px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.form-label {
+    opacity: 0.9;
+}
+
+.form-input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ffffff2a;
+    background: #ffffff10;
+    color: #ffffff;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: #c9a227;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ffffff2a;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.btn.primary {
+    background: #c9a227;
+    color: #1b1b1b;
+}
+
+.btn.secondary {
+    background: #ffffff10;
+    color: #ffffff;
+}
+
+.modal-body {
+    margin: 16px 0;
+}
+
+.modal-body p {
+    margin: 10px 0;
+    opacity: 0.9;
+}
+
+.delete-player-name {
+    font-weight: 700;
+    font-size: 18px;
+    color: #c9a227;
+}

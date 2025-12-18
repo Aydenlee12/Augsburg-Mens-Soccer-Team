@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Players - Augsburg Men's Soccer 2023</title>
+    <link rel="stylesheet" href="players.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="players.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <a class="logo-link" href="index.html">
+            <img src="images/logo-icon.webp" alt="Augsburg Logo">
+        </a>
+        <div class="header-text">
+            <h1>2023 Player Roster</h1>
+            <p>Click a player to see their information and stats</p>
+        </div>
+        <div class="header-actions">
+            <button class="add-player-btn" id="open-add-player">Add Player</button>
+        </div>
+    </header>
+
+    <main class="layout">
+        <!-- Left: scrollable player list -->
+        <aside class="roster">
+            <h2>Players</h2>
+            <div class="roster-list" id="roster-list">
+                <!-- Filled by players.js -->
+            </div>
+        </aside>
+
+        <!-- Right: player info + stats -->
+        <section class="details">
+            <div class="card">
+                <h2>Player Information</h2>
+                <div class="info-grid">
+                    <div class="label">Name</div><div class="value" id="info-name">Select a player</div>
+                    <div class="label">Position</div><div class="value" id="info-position">—</div>
+                    <div class="label">Class</div><div class="value" id="info-class">—</div>
+                    <div class="label">Hometown</div><div class="value" id="info-hometown">—</div>
+                    <div class="label">Jersey</div><div class="value" id="info-jersey">—</div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn primary" id="edit-player-btn">Edit</button>
+                    <button class="btn secondary" id="delete-player-btn">Delete</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Player Stats</h2>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-label">Games</div>
+                        <div class="stat-value" id="stat-games">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Goals</div>
+                        <div class="stat-value" id="stat-goals">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Assists</div>
+                        <div class="stat-value" id="stat-assists">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Minutes</div>
+                        <div class="stat-value" id="stat-minutes">—</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Player Modal -->
+    <div class="modal" id="add-player-modal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add Player</h2>
+                <button class="modal-close" id="close-add-player" aria-label="Close">×</button>
+            </div>
+
+            <div class="modal-error" id="add-player-error"></div>
+
+            <form id="add-player-form">
+                <div class="form-row">
+                    <label class="form-label" for="ap-name">Name</label>
+                    <input class="form-input" id="ap-name" name="name" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ap-position">Position</label>
+                    <input class="form-input" id="ap-position" name="position" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ap-class">Class Year</label>
+                    <input class="form-input" id="ap-class" name="class_year" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ap-hometown">Hometown</label>
+                    <input class="form-input" id="ap-hometown" name="hometown" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ap-jersey">Jersey</label>
+                    <input class="form-input" id="ap-jersey" name="jersey" type="number" min="0" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ap-games">Games</label>
+                    <input class="form-input" id="ap-games" name="games" type="number" min="0" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ap-goals">Goals</label>
+                    <input class="form-input" id="ap-goals" name="goals" type="number" min="0" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ap-assists">Assists</label>
+                    <input class="form-input" id="ap-assists" name="assists" type="number" min="0" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ap-minutes">Minutes</label>
+                    <input class="form-input" id="ap-minutes" name="minutes" type="number" min="0" required>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn secondary" type="button" id="cancel-add-player">Cancel</button>
+                    <button class="btn primary" type="submit" id="save-add-player">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Player Modal -->
+    <div class="modal" id="edit-player-modal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Edit Player</h2>
+                <button class="modal-close" id="close-edit-player" aria-label="Close">×</button>
+            </div>
+
+            <div class="modal-error" id="edit-player-error"></div>
+
+            <form id="edit-player-form">
+                <div class="form-row">
+                    <label class="form-label" for="ep-name">Name</label>
+                    <input class="form-input" id="ep-name" name="name" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ep-position">Position</label>
+                    <input class="form-input" id="ep-position" name="position" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ep-class">Class Year</label>
+                    <input class="form-input" id="ep-class" name="class_year" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ep-hometown">Hometown</label>
+                    <input class="form-input" id="ep-hometown" name="hometown" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ep-jersey">Jersey</label>
+                    <input class="form-input" id="ep-jersey" name="jersey" type="number" min="0" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ep-games">Games</label>
+                    <input class="form-input" id="ep-games" name="games" type="number" min="0" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ep-goals">Goals</label>
+                    <input class="form-input" id="ep-goals" name="goals" type="number" min="0" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ep-assists">Assists</label>
+                    <input class="form-input" id="ep-assists" name="assists" type="number" min="0" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="ep-minutes">Minutes</label>
+                    <input class="form-input" id="ep-minutes" name="minutes" type="number" min="0" required>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn secondary" type="button" id="cancel-edit-player">Cancel</button>
+                    <button class="btn primary" type="submit" id="save-edit-player">Save Edits</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-confirm-modal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Delete Player</h2>
+                <button class="modal-close" id="close-delete-confirm" aria-label="Close">×</button>
+            </div>
+
+            <div class="modal-body">
+                <p>Are you sure you want to delete this player?</p>
+                <p class="delete-player-name" id="delete-player-name"></p>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn secondary" type="button" id="cancel-delete">Cancel</button>
+                <button class="btn primary" type="button" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
